@@ -1,0 +1,10 @@
+{
+    "id": "story-generation",
+    "prompt": "story-generation",
+    "provider": "ollama",
+    "defaultModel": "gemma4:12b",
+    "temperature": 0.8,
+    "maxTokens": 4096,
+    "stream": false,
+    "schema": "Story"
+}

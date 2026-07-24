@@ -1,0 +1,9 @@
+{
+  "name": "@ailab/typescript-config",
+  "version": "1.0.0",
+  "private": true,
+  "exports": {
+    "./node.json": "./node.json",
+    "./base.json": "./base.json"
+  }
+}
