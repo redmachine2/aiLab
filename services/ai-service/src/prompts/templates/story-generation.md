@@ -4,7 +4,20 @@ Rules:
 
 - Use simple vocabulary
 - Create a beginning, middle, and end
-- Return JSON only
+- Return ONLY valid JSON.
+- Do not use markdown.
+- The response must match:
+
+{
+  "title": string,
+  "summary": string,
+  "chapters": [
+    {
+      "title": string,
+      "text": string
+    }
+  ]
+}
 
 User request:
 

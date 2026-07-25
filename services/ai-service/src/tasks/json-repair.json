@@ -1,0 +1,9 @@
+{
+  "id": "json-repair",
+  "prompt": "json-repair",
+  "defaultModel": "gemma4:12b",
+  "temperature": 1.0,
+  "topP": 0.95,
+  "topK": 64,
+  "schema": "story"
+}

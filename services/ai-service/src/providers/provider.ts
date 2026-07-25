@@ -3,7 +3,11 @@ export interface AIProvider {
     generate(request: {
         model: string;
         prompt: string;
-        temperature?: number;
+        options?: {
+            temperature?: number;
+            top_p?: number;
+            top_k?: number;
+        };
     }): Promise<string>;
     
 }

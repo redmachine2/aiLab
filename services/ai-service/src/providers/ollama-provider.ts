@@ -13,7 +13,11 @@ export class OllamaProvider implements AIProvider {
     async generate(request: {
         model:string;
         prompt:string;
-        temperature?:number;
+        options?: {
+            temperature?: number;
+            top_p?: number;
+            top_k?: number;
+        };
     }):Promise<string>{
 
 
@@ -21,27 +25,15 @@ export class OllamaProvider implements AIProvider {
             await fetch(
                 `${this.url}/api/generate`,
                 {
-                    method:"POST",
-
-                    headers:{
-                        "content-type":
-                            "application/json"
+                    method: "POST",
+                    headers: {
+                        "content-type": "application/json"
                     },
-
-                    body:JSON.stringify({
-
-                        model:
-                            request.model,
-
-                        prompt:
-                            request.prompt,
-
+                    body: JSON.stringify({
+                        model: request.model,
+                        prompt: request.prompt,
                         stream:false,
-
-                        options:{
-                            temperature:
-                                request.temperature ?? .7
-                        }
+                        options: request.options
                     })
                 }
             );

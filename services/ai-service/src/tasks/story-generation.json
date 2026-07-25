@@ -3,8 +3,11 @@
     "prompt": "story-generation",
     "provider": "ollama",
     "defaultModel": "gemma4:12b",
-    "temperature": 0.8,
+    "temperature": 1.0,
+    "topP": 0.95,
+    "topK": 64,
     "maxTokens": 4096,
     "stream": false,
-    "schema": "Story"
+    "schema": "story",
+    "retries": 2
 }

@@ -18,5 +18,6 @@ export interface GenerateResponse {
     metadata: {
         model: string;
         durationMs: number;
+        attempts: number;
     };
 }
