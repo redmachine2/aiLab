@@ -1,15 +1,12 @@
 import { PromptService } from "../prompts/PromptService.js";
 import { TaskRegistry } from "./TaskRegistry.js";
 import { TaskDefinition } from "./TaskDefinition.js";
-import type {
-    GenerateRequest,
-    GenerateResponse
-} from "./types.js";
 
 import type {
     AIProvider
 } from "../providers/provider.js";
 import { validateSchema } from "../validation/schema-validator.js";
+import { GenerateRequest, GenerateResponse } from "@ailab/contracts";
 
 
 export class AIService {

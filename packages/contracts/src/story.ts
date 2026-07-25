@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+export interface StoryGenerationInput {
+  idea: string;
+}
 
 export const ChapterSchema =
     z.object({
@@ -30,3 +33,10 @@ export type Chapter =
 
 export type Story =
     z.infer<typeof StorySchema>;
+
+export const CreateStoryRequestSchema = z.object({
+  idea: z.string().min(1)
+});
+
+export type CreateStoryRequest =
+  z.infer<typeof CreateStoryRequestSchema>;

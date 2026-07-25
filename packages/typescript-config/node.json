@@ -9,7 +9,6 @@
       "ES2022",
       "DOM"
     ],
-
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true
   }
