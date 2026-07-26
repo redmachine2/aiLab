@@ -1,8 +1,9 @@
 import Fastify from "fastify";
 import { AIClient } from "./clients/ai-client.js";
-import { StoryRepository } from "./repository/story-repository.js";
 import { registerStoryRoutes } from "./routes/stories.js";
-import { StoryService } from "./services/story-service.js";
+import {StoryGenerator} from "./services/story-generator.js";
+import {JobRepository} from "./repository/job-repository.js";
+import {StoryRepository} from "./repository/story-repository.js";
 
 export async function createServer() {
   const app = Fastify({
@@ -10,8 +11,9 @@ export async function createServer() {
   });
 
   const aiClient = new AIClient("http://localhost:3100");
-  const repository = new StoryRepository();
-  const storyService = new StoryService(aiClient, repository);
+  const jobRepository = new JobRepository();
+  const storyRepository = new StoryRepository();
+  const storyGenerator = new StoryGenerator(aiClient, storyRepository, jobRepository);
 
   app.get("/health", async () => {
     return {
@@ -19,7 +21,7 @@ export async function createServer() {
     };
   });
 
-  await registerStoryRoutes(app, storyService);
+  await registerStoryRoutes(app, storyGenerator, storyRepository, jobRepository);
 
   return app;
 }

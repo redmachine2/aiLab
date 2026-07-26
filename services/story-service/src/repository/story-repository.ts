@@ -1,24 +1,61 @@
-import { randomUUID } from "node:crypto";
-import type { Story } from "@ailab/contracts";
-
-export interface StoredStory extends Story {
-  id: string;
-}
+import { eq } from "drizzle-orm";
+import { db } from "../database/client.js";
+import { stories } from "../database/schema.js";
+import type { StoredStory } from "../models/story.js";
 
 export class StoryRepository {
-  private readonly stories = new Map<string, StoredStory>();
+  save(story: StoredStory) {
+    db.insert(stories)
+      .values({
+        id: story.id,
+        idea: story.idea,
+        title: story.title,
+        summary: story.summary,
+        contentJson: story.content
+          ? JSON.stringify(story.content)
+          : null,
+        createdAt: story.createdAt,
+        updatedAt: story.updatedAt
+      })
+      .run();
 
-  save(story: Story): StoredStory {
-    const stored = {
-      id: randomUUID(),
-      ...story
-    };
-
-    this.stories.set(stored.id, stored);
-    return stored;
+    return story;
   }
 
   get(id: string): StoredStory | undefined {
-    return this.stories.get(id);
+    const row = db
+      .select()
+      .from(stories)
+      .where(eq(stories.id, id))
+      .get();
+
+    if (!row) {
+      return undefined;
+    }
+
+    return {
+      id: row.id,
+      idea: row.idea,
+      title: row.title ?? undefined,
+      summary: row.summary ?? undefined,
+      content: row.contentJson
+        ? JSON.parse(row.contentJson)
+        : undefined,
+      createdAt: row.createdAt,
+      updatedAt: row.updatedAt
+    };
+  }
+
+  updateContent(
+    id: string,
+    content: unknown
+  ) {
+    db.update(stories)
+      .set({
+        contentJson: JSON.stringify(content),
+        updatedAt: new Date()
+      })
+      .where(eq(stories.id, id))
+      .run();
   }
 }

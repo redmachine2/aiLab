@@ -40,3 +40,10 @@ export const CreateStoryRequestSchema = z.object({
 
 export type CreateStoryRequest =
   z.infer<typeof CreateStoryRequestSchema>;
+
+export const CreateSequelRequestSchema = z.object({
+  idea: z.string().min(1)
+});
+
+export type CreateSequelRequest =
+  z.infer<typeof CreateSequelRequestSchema>;
