@@ -5,7 +5,7 @@ export const AITasks = {
 export type AITask = typeof AITasks[keyof typeof AITasks];
 
 export interface GenerateRequest<
-  TInput = unknown,
+  TInput extends Record<string, unknown> = Record<string, unknown>,
   TOptions = GenerateOptions
 > {
   task: string;

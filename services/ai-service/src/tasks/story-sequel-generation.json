@@ -1,0 +1,13 @@
+{
+  "id": "story-sequel-generation",
+  "prompt": "story-sequel-generation",
+  "provider": "ollama",
+  "defaultModel": "gemma4:12b",
+  "temperature": 1.0,
+  "topP": 0.95,
+  "topK": 64,
+  "maxTokens": 4096,
+  "stream": false,
+  "schema": "story",
+  "retries": 2
+}

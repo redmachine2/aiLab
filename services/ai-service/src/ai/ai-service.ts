@@ -92,7 +92,7 @@ export class AIService {
 
     private async generateAttempt(
         task: TaskDefinition,
-        input: unknown,
+        input: Record<string, unknown>,
         previousError?: string
     ) {
         let retryTask = task;
@@ -102,13 +102,7 @@ export class AIService {
         let prompt =
         await this.promptService.render(
             task.prompt,
-            {
-                input: JSON.stringify(
-                    input,
-                    null,
-                    2
-                )
-            }
+            input
         );
 
     if (previousError) {

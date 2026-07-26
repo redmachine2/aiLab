@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import {CreateStoryRequestSchema} from "@ailab/contracts";
+import {CreateSequelRequestSchema, CreateStoryRequestSchema} from "@ailab/contracts";
 import { StoryGenerator } from "../services/story-generator.js";
 import {StoryRepository} from "../repository/story-repository.js";
 import { JobRepository} from "../repository/job-repository.js";
@@ -48,4 +48,24 @@ export async function registerStoryRoutes(
 
     return job;
   });
+
+  app.post(
+    "/stories/:id/sequel",
+    async (request) => {
+      const { id } =
+        request.params as {
+          id: string;
+        };
+
+      const body =
+        CreateSequelRequestSchema.parse(
+          request.body
+        );
+
+      return storyGenerator.createSequel(
+        id,
+        body.idea
+      );
+    }
+  );
 }

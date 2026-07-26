@@ -23,6 +23,7 @@ export function registerGenerateRoute(
     app.post(
         "/generate",
         async(request:any)=>{
+          console.log(request.body);
             return await aiService.generate(
                 request.body as any
             );

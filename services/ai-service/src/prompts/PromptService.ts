@@ -7,6 +7,7 @@ export class PromptService {
         templateName: string,
         values: Record<string, unknown>
     ): Promise<string> {
+      console.log("values", values);
 
         const file =
             path.join(
@@ -24,12 +25,15 @@ export class PromptService {
             );
 
         for (const [key, value] of Object.entries(values)) {
+          const replacement =
+            typeof value === "object"
+              ? JSON.stringify(value, null, 2)
+              : String(value);
 
-            template =
-                template.replaceAll(
-                    `{{${key}}}`,
-                    String(value)
-                );
+          template = template.replaceAll(
+            `{{${key}}}`,
+            replacement
+          );
         }
 
         console.log(template);

@@ -21,4 +21,4 @@ Rules:
 
 User request:
 
-{{input}}
+{{idea}}
