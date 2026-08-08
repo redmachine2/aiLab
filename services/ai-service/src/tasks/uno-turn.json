@@ -1,0 +1,14 @@
+{
+  "id": "uno-turn",
+  "prompt": "uno-turn",
+  "provider": "ollama",
+  "defaultModel": "gemma4:12b",
+  "temperature": 0.0,
+  "topP": 0.95,
+  "topK": 64,
+  "maxTokens": 4096,
+  "stream": false,
+  "schema": "uno",
+  "retries": 0,
+  "think": false
+}

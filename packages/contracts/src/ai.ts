@@ -16,6 +16,7 @@ export interface GenerateRequest<
 export interface GenerateOptions {
   model?: string;
   temperature?: number;
+  format?: unknown;
 }
 
 export interface GenerateResponse<TResult = unknown> {

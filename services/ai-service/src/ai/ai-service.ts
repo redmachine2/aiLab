@@ -6,7 +6,7 @@ import type {
     AIProvider
 } from "../providers/provider.js";
 import { validateSchema } from "../validation/schema-validator.js";
-import { GenerateRequest, GenerateResponse } from "@ailab/contracts";
+import {GenerateOptions, GenerateRequest, GenerateResponse} from "@ailab/contracts";
 
 
 export class AIService {
@@ -53,6 +53,7 @@ export class AIService {
                 await this.generateAttempt(
                     task,
                     request.input,
+                    request.options,
                     lastError?.message
                 );
 
@@ -66,7 +67,6 @@ export class AIService {
             };
 
         } catch(error) {
-
             lastError =
                 error instanceof Error
                     ? error
@@ -93,6 +93,7 @@ export class AIService {
     private async generateAttempt(
         task: TaskDefinition,
         input: Record<string, unknown>,
+        options?: GenerateOptions,
         previousError?: string
     ) {
         let retryTask = task;
@@ -123,9 +124,12 @@ Do not include markdown.
             prompt,
             options: {
                 temperature: previousError ? retryTask.temperature : task.temperature,
+                num_predict: previousError ? retryTask.num_predict : task.num_predict,
                 top_p: previousError ? retryTask.topP : task.topP,
                 top_k: previousError ? retryTask.topK : task.topK
-            }
+            },
+            format: options?.format,
+            think: previousError ? retryTask.think : task.think
         });
 
     let parsed;
@@ -134,7 +138,7 @@ Do not include markdown.
         parsed =JSON.parse(raw);
     } catch {
         throw new Error(
-            "Response was not valid JSON"
+            "Response was not valid JSON test"
         );
     }
 

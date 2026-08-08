@@ -1,10 +1,9 @@
 import {
-    StorySchema
+    StorySchema, UnoSchema
 } from "@ailab/contracts";
 
 
 export const schemas = {
-
-    story: StorySchema
-
+    story: StorySchema,
+    uno: UnoSchema
 };

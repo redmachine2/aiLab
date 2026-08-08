@@ -15,11 +15,13 @@ export class OllamaProvider implements AIProvider {
         prompt:string;
         options?: {
             temperature?: number;
+            num_predict?: number;
             top_p?: number;
             top_k?: number;
         };
+        think?: boolean;
+        format?: unknown;
     }):Promise<string>{
-
 
         const response =
             await fetch(
@@ -33,11 +35,12 @@ export class OllamaProvider implements AIProvider {
                         model: request.model,
                         prompt: request.prompt,
                         stream:false,
-                        options: request.options
+                        options: request.options,
+                        think: request.think,
+                        format: request.format
                     })
                 }
             );
-
 
         if(!response.ok){
             throw new Error(
@@ -45,13 +48,12 @@ export class OllamaProvider implements AIProvider {
             );
         }
 
-
         const body =
             await response.json() as {
                 response:string
             };
 
-
+        console.log(body);
         return body.response;
     }
 }

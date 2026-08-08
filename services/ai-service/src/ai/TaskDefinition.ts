@@ -3,9 +3,11 @@ export interface TaskDefinition {
     prompt: string;
     defaultModel: string;
     temperature: number;
+    num_predict?: number;
     topP?: number;
     topK?: number;
     schema?: string;
     retries?: number;
     retryType?: string;
+    think?: boolean
 }
