@@ -1,0 +1,23 @@
+{
+  "name": "@ailab/tts-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "fastify": "^5.10.0",
+    "kokoro-js": "^1.2.1"
+  },
+  "devDependencies": {
+    "@ailab/contracts": "workspace:*",
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}
