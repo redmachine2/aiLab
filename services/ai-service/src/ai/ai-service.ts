@@ -125,6 +125,7 @@ Do not include markdown.
             options: {
                 temperature: previousError ? retryTask.temperature : task.temperature,
                 num_predict: previousError ? retryTask.num_predict : task.num_predict,
+                num_ctx: previousError ? retryTask.maxTokens : task.maxTokens,
                 top_p: previousError ? retryTask.topP : task.topP,
                 top_k: previousError ? retryTask.topK : task.topK
             },
@@ -135,10 +136,10 @@ Do not include markdown.
     let parsed;
 
     try {
-        parsed =JSON.parse(raw);
+        parsed = this.parseJsonResponse(raw);
     } catch {
         throw new Error(
-            "Response was not valid JSON test"
+            "Response was not valid JSON"
         );
     }
 
@@ -150,5 +151,16 @@ Do not include markdown.
 
     }
     return parsed;
+    }
+
+    private parseJsonResponse(response: string): unknown {
+      let text = response.trim();
+
+      if (text.startsWith("```")) {
+        text = text.replace(/^```(?:json)?\s*/i, "");
+        text = text.replace(/\s*```$/, "");
+      }
+
+      return JSON.parse(text);
     }
 }

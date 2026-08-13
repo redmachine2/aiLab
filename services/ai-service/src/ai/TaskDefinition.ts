@@ -4,6 +4,7 @@ export interface TaskDefinition {
     defaultModel: string;
     temperature: number;
     num_predict?: number;
+    maxTokens?: number;
     topP?: number;
     topK?: number;
     schema?: string;

@@ -22,6 +22,8 @@ export function validateSchema(
 
     }
 
-
+    console.log(schema);
+    console.log("----");
+    console.log(value);
     return schema.parse(value);
 }

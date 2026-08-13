@@ -37,6 +37,7 @@ export class PromptService {
         }
 
         console.log(template);
+        console.log("END OF TEMPLATE")
         return template;
     }
 

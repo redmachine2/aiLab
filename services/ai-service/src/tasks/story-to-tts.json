@@ -1,0 +1,14 @@
+{
+  "id": "story-to-tts",
+  "prompt": "story-to-tts",
+  "provider": "ollama",
+  "defaultModel": "gemma4:12b",
+  "temperature": 1.0,
+  "topP": 0.95,
+  "topK": 64,
+  "maxTokens": 4096,
+  "stream": false,
+  "schema": "story-to-tts",
+  "retries": 0,
+  "think": false
+}

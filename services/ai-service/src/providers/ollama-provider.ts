@@ -16,6 +16,7 @@ export class OllamaProvider implements AIProvider {
         options?: {
             temperature?: number;
             num_predict?: number;
+            num_ctx?: number;
             top_p?: number;
             top_k?: number;
         };
@@ -51,8 +52,12 @@ export class OllamaProvider implements AIProvider {
         const body =
             await response.json() as {
                 response:string
+              done_reason?: string;
             };
 
+        if (body.done_reason === 'length') {
+          throw new Error(`AI Generation exceeded the configured output token limit`);
+        }
         console.log(body);
         return body.response;
     }
