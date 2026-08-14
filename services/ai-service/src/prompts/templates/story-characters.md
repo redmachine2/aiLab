@@ -26,10 +26,10 @@ Rules:
 }
 
 Available voice prefixes:
-- am_ (adult male): adam, michael, mark, john, etc.
-- af_ (adult female): heart, alice, bella, grace, etc.
-- bm_ (boy): billy, tommy, etc.
-- bf_ (girl): lily, sophie, etc.
+- am_ (adult male): adam, echo, eric, fenrir, liam, michael, onyx, puck
+- af_ (adult female): heart, alloy, aoede, bella, jessica, kore, nicole, nova, river, sarah, sky
+- bm_ (british male): george, lewis, daniel, fable
+- bf_ (british girl): emma, alice, lily
 
 Story (JSON format):
 

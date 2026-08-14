@@ -1,4 +1,4 @@
-import type { Story } from "@ailab/contracts";
+import type { Story, StoryCharacters } from "@ailab/contracts";
 
 export interface StoredStory {
   id: string;
@@ -6,6 +6,7 @@ export interface StoredStory {
   title?: string;
   summary?: string;
   content?: Story;
+  characters?: StoryCharacters;
   createdAt: Date;
   updatedAt: Date;
 }

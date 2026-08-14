@@ -14,6 +14,9 @@ export class StoryRepository {
         contentJson: story.content
           ? JSON.stringify(story.content)
           : null,
+        charactersJson: story.characters
+          ? JSON.stringify(story.characters)
+          : null,
         createdAt: story.createdAt,
         updatedAt: story.updatedAt
       })
@@ -41,6 +44,9 @@ export class StoryRepository {
       content: row.contentJson
         ? JSON.parse(row.contentJson)
         : undefined,
+      characters: row.charactersJson
+        ? JSON.parse(row.charactersJson)
+        : undefined,
       createdAt: row.createdAt,
       updatedAt: row.updatedAt
     };
@@ -53,6 +59,19 @@ export class StoryRepository {
     db.update(stories)
       .set({
         contentJson: JSON.stringify(content),
+        updatedAt: new Date()
+      })
+      .where(eq(stories.id, id))
+      .run();
+  }
+
+  updateCharacters(
+    id: string,
+    characters: unknown
+  ) {
+    db.update(stories)
+      .set({
+        charactersJson: JSON.stringify(characters),
         updatedAt: new Date()
       })
       .where(eq(stories.id, id))

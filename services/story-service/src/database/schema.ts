@@ -10,6 +10,7 @@ export const stories = sqliteTable("stories", {
   summary: text("summary"),
   idea: text("idea").notNull(),
   contentJson: text("content_json"),
+  charactersJson: text("characters_json"),
   createdAt: integer("created_at", {
     mode: "timestamp"
   }).notNull(),

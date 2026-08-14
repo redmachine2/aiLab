@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { Story } from "@ailab/contracts";
+import type { Story, StoryCharacters } from "@ailab/contracts";
 import { AIClient } from "../clients/ai-client.js";
+import { TtsClient } from "../clients/tts-client.js";
 import { StoryRepository } from "../repository/story-repository.js";
 import { JobRepository } from "../repository/job-repository.js";
 import {Job} from "../models/job.js";
@@ -9,6 +10,7 @@ import {StoredStory} from "../models/story.js";
 export class StoryGenerator {
   constructor(
     private readonly aiClient: AIClient,
+    private readonly ttsClient: TtsClient,
     private readonly storyRepository: StoryRepository,
     private readonly jobRepository: JobRepository
   ) {}
@@ -51,6 +53,7 @@ export class StoryGenerator {
         status: "RUNNING"
       });
 
+      console.log("Generating Story");
       const story =
         await this.aiClient.generate<
           Story,
@@ -61,11 +64,40 @@ export class StoryGenerator {
             idea: this.getIdea(jobId)
           }
         });
+      console.log("Story Generated");
 
       this.storyRepository.updateContent(
         storyId,
         story
       );
+      console.log("Generating characters");
+      // Generate character mappings
+      const characters =
+        await this.aiClient.generate<
+          StoryCharacters,
+          { story: Story }
+        >({
+          task: "story-characters",
+          input: {
+            story
+          }
+        });
+
+      console.log("Generating characters complete");
+      this.storyRepository.updateCharacters(
+        storyId,
+        characters
+      );
+
+      console.log("Generating tts");
+      // Generate TTS for each chapter
+      await this.generateTtsForChapters(
+        storyId,
+        story,
+        characters
+      );
+      console.log("Generating tts complete")
+      console.log("Job COMPLETED")
 
       this.jobRepository.update(jobId, {
         status: "COMPLETED"
@@ -78,6 +110,44 @@ export class StoryGenerator {
             ? error.message
             : String(error)
       });
+    }
+  }
+
+  private async generateTtsForChapters(
+    storyId: string,
+    story: Story,
+    characters: StoryCharacters
+  ) {
+    for (let i = 0; i < story.chapters.length; i++) {
+      const chapter = story.chapters[i];
+      try {
+        const segments =
+          await this.aiClient.generate<
+            { segments: Array<{ voice: string; text: string; speed?: number; pauseAfterMs?: number }> },
+            { story: string; characters: Record<string, { voice: string }> }
+          >({
+            task: "story-to-tts",
+            input: {
+              story: chapter.text,
+              characters
+            }
+          });
+
+        // Generate audio for each segment
+        for (const segment of segments.segments) {
+          await this.ttsClient.generateAudio(segment);
+        }
+
+        console.log(
+          `TTS generation completed for chapter ${i + 1} of story ${storyId}`
+        );
+      } catch (error) {
+        console.error(
+          `Failed to generate TTS for chapter ${i + 1}:`,
+          error instanceof Error ? error.message : String(error)
+        );
+        throw error;
+      }
     }
   }
 
@@ -118,6 +188,7 @@ export class StoryGenerator {
     this.storyRepository.save({
       id: storyId,
       idea,
+      characters: previousStory.characters,
       createdAt: now,
       updatedAt: now
     });
@@ -172,6 +243,33 @@ export class StoryGenerator {
       this.storyRepository.updateContent(
         storyId,
         story
+      );
+
+      // Use previous story's characters if available, otherwise generate new ones
+      const characters = previousStory.characters
+        ? previousStory.characters
+        : await this.aiClient.generate<
+          StoryCharacters,
+          { story: Story }
+        >({
+          task: "story-characters",
+          input: {
+            story
+          }
+        });
+
+      if (!previousStory.characters) {
+        this.storyRepository.updateCharacters(
+          storyId,
+          characters
+        );
+      }
+
+      // Generate TTS for each chapter
+      await this.generateTtsForChapters(
+        storyId,
+        story,
+        characters
       );
 
       this.jobRepository.update(jobId, {
