@@ -47,3 +47,22 @@ export const CreateSequelRequestSchema = z.object({
 
 export type CreateSequelRequest =
   z.infer<typeof CreateSequelRequestSchema>;
+
+export interface StoryCharactersInput {
+  story: Story;
+}
+
+export const StoryCharacterSchema = z.object({
+  voice: z.string().min(1)
+});
+
+export const StoryCharactersSchema = z.record(
+  z.string(),
+  StoryCharacterSchema
+);
+
+export type StoryCharacter =
+  z.infer<typeof StoryCharacterSchema>;
+
+export type StoryCharacters =
+  z.infer<typeof StoryCharactersSchema>;
